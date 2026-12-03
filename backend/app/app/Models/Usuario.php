@@ -13,7 +13,7 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['email', 'password', 'preferencia_modo'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class Usuario extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
