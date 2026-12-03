@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('bancos', function (Blueprint $table) {
             $table->id(); // Campo de ID banco autoincremental
             //Campo de usuario al que pertenece el banco
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('usuarios')->onDelete('cascade');
             // Campo de nombre del banco único, evita nombres duplicados
             $table->string('nombre', 255);
             $table->decimal('saldo_inicial', 15, 2)->default(0.00);

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('categorias', function (Blueprint $table) {
             $table->id(); // Campo de ID categoría autoincremental
             //Campo de usuario al que pertenece la categoría
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('usuarios')->onDelete('cascade');
             $table->string('nombre', 255); // Campo de nombre de la categoría
             $table->enum('tipo', ['ingreso', 'gasto']); // Campo de tipo de categoría (ingreso o gasto)
             $table->timestamps(); // Campo de fecha de creación de la categoría; se coge la fecha actual por defecto al crearla

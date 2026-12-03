@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('objetivos', function (Blueprint $table) {
             $table->id();
             //Campo de usuario al que pertenece el objetivo
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('usuarios')->onDelete('cascade');
             $table->string('nombre', 255); // Campo de nombre del objetivo
             $table->decimal('cantidad_objetivo', 15, 2); // Campo de cantidad objetivo
             // Campo de fecha objetivo para alcanzar el objetivo
