@@ -2,66 +2,59 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
+use Database\Factories\UsuarioFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['email', 'password', 'preferencia_modo'])]
-#[Hidden(['password', 'remember_token'])]
+#[Fillable(['correo_electronico', 'password', 'preferencia_modo'])]
+#[Hidden(['password'])]
 class Usuario extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    /** @use HasFactory<UsuarioFactory> */
+    use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
-        return [
-            'password' => 'hashed',
-        ];
+        return ['password' => 'hashed'];
     }
 
     public function bancos(): HasMany
     {
-        return $this->hasMany(Banco::class);
+        return $this->hasMany(Banco::class, 'user_id');
     }
 
     public function categorias(): HasMany
     {
-        return $this->hasMany(Categoria::class);
+        return $this->hasMany(Categoria::class, 'user_id');
     }
 
     public function registros(): HasMany
     {
-        return $this->hasMany(Registro::class);
+        return $this->hasMany(Registro::class, 'user_id');
     }
 
     public function objetivos(): HasMany
     {
-        return $this->hasMany(Objetivo::class);
+        return $this->hasMany(Objetivo::class, 'user_id');
     }
 
     public function aportacionesObjetivos(): HasMany
     {
-        return $this->hasMany(AportacionObjetivo::class);
+        return $this->hasMany(AportacionObjetivo::class, 'user_id');
     }
 
     public function inversiones(): HasMany
     {
-        return $this->hasMany(Inversion::class);
+        return $this->hasMany(Inversion::class, 'user_id');
     }
 
     public function presupuestos(): HasMany
     {
-        return $this->hasMany(Presupuesto::class);
+        return $this->hasMany(Presupuesto::class, 'user_id');
     }
 }

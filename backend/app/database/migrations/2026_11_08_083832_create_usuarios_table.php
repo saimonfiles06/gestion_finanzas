@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('correo_electronico', 50)->unique();
             $table->string('password');
+            $table->enum('preferencia_modo', ['claro', 'oscuro'])->default('claro');
             $table->timestamps();
         });
     }

@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('nombre', 255); // Campo de nombre de la categoría
             $table->enum('tipo', ['ingreso', 'gasto']); // Campo de tipo de categoría (ingreso o gasto)
             $table->timestamps(); // Campo de fecha de creación de la categoría; se coge la fecha actual por defecto al crearla
+            //Evita que un usuario duplique una categoría con el mismo nombre y tipo
+            $table->unique(['user_id', 'nombre', 'tipo']);
         });
     }
 
