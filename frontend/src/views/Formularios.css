@@ -1,0 +1,56 @@
+.formulario-pagina {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.formulario {
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 24px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  box-shadow: var(--shadow);
+}
+
+.formulario h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: normal;
+  text-align: center;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-h);
+}
+
+.formulario input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.formulario input:focus {
+  outline: 2px solid var(--accent);
+}
+
+.formulario p {
+  text-align: center;
+}
+
+.formulario a {
+  color: var(--accent);
+}
