@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('aportaciones_objetivos', function (Blueprint $table) {
             $table->id();
             //Campo de usuario al que pertenece la aportación
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('usuarios')->onDelete('cascade');
             //Campo de objetivo al que pertenece la aportación
             $table->foreignId('objetivo_id')->constrained('objetivos')->onDelete('cascade');
             //Campo de banco al que pertenece la aportación

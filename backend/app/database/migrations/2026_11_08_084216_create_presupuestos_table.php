@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('presupuestos', function (Blueprint $table) {
             $table->id();
             //Campo de usuario al que pertenece el presupuesto
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('usuarios')->onDelete('cascade');
             //Campo de categoría a la que pertenece el presupuesto
             $table->foreignId('categoria_id')->constrained('categorias')->onDelete('cascade');
             //Campo cantidad límite del presupuesto

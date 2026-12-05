@@ -1,0 +1,15 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use Illuminate\Support\Facades\Route;
+
+// Rutas públicas, con límite de 10 intentos por minuto
+Route::middleware('throttle:10,1')->group(function () {
+    Route::post('/registro', [AuthController::class, 'registro']);
+    Route::post('/login', [AuthController::class, 'login']);
+});
+
+// Rutas que exigen un token válido
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+});

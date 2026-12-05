@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('registros', function (Blueprint $table) {
             $table->id();
             //Campo de usuario al que pertenece el registro
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('usuarios')->onDelete('cascade');
             //Campo de banco al que pertenece el registro
             $table->foreignId('banco_id')->constrained('bancos')->onDelete('cascade');
             //Campo de categoría al que pertenece el registro
-            $table->foreignId('categoria_id')->constrained('categorias')->onDelete('cascade');
+           $table->foreignId('categoria_id')->constrained('categorias')->restrictOnDelete();
             //Tipo de registro (ingreso o gasto)
             $table->enum('tipo', ['ingreso', 'gasto']);
             //Campo de cantidad del registro
