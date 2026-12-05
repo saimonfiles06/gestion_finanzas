@@ -11,5 +11,6 @@ Route::middleware('throttle:10,1')->group(function () {
 
 // Rutas que exigen un token válido
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/perfil', [AuthController::class, 'perfil']);
     Route::post('/logout', [AuthController::class, 'logout']);
 });
