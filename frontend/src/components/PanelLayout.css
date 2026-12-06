@@ -1,0 +1,11 @@
+.panel-contenido {
+  min-height: 100vh;
+  margin-left: 250px;
+  padding: 24px 32px;
+  text-align: left;
+  transition: margin-left 0.25s ease;
+}
+
+.panel-plegado .panel-contenido {
+  margin-left: 72px;
+}
