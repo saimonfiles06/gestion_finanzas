@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { NavLink } from "react-router";
 import "bootstrap-icons/font/bootstrap-icons.min.css";
-import logo from "/logo.png";
+import logoClaro from "/logo_claro.png";
+import logoOscuro from "/logo_oscuro.png";
 import "./Sidebar.css";
 
 const GRUPOS = [
@@ -42,7 +43,10 @@ function Sidebar({ onCerrarSesion, onCambiarPlegada }) {
   return (
     <aside className={`sidebar${plegada ? " sidebar-plegada" : ""}`} id="sidebar">
       <div className="sidebar-logo">
-        <img src={logo} alt="Gestión Finanzas" />
+        <picture>
+          <source srcSet={logoClaro} media="(prefers-color-scheme: dark)" />
+          <img src={logoOscuro} alt="Gestión Finanzas" />
+        </picture>
       </div>
 
       <nav className="sidebar-nav" aria-label="Navegación principal">
