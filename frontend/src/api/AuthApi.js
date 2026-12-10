@@ -4,7 +4,7 @@ import { User } from "../models/User.js";
 const API_BASE_URL = "/api/";
 
 // Función interna: prepara y envía una petición a la API
-async function enviar(ruta, { metodo = "GET", cuerpo = null, token = null } = {}) {
+export async function enviar(ruta, { metodo = "GET", cuerpo = null, token = null } = {}) {
   const cabeceras = { Accept: "application/json" };
 
   if (cuerpo) {

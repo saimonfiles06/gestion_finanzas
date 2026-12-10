@@ -1,0 +1,151 @@
+.categorias header h1 {
+  margin: 0 0 4px;
+  color: var(--text-h);
+}
+
+.categorias header p {
+  margin: 0 0 20px;
+}
+
+.categorias-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.categorias-tarjeta {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--bg);
+}
+
+.categorias-tarjeta h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-h);
+}
+
+.categorias-tarjeta-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.categorias-tarjeta-cabecera > i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.categorias-tarjeta-cabecera div {
+  flex: 1;
+}
+
+.categorias-tarjeta-cabecera p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.categorias-total {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.categorias-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categorias-lista li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-h);
+}
+
+.categorias-lista li span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.categorias-lista button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.categorias-lista button:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.categorias-vacio {
+  margin: 0;
+  font-size: 14px;
+}
+
+.categorias-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.categorias-formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.categorias-formulario input,
+.categorias-formulario select {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.categorias-formulario-botones {
+  display: flex;
+  gap: 8px;
+}
+
+.categorias-mensaje {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.categorias-mensaje-exito {
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+.categorias-mensaje-error {
+  border-color: var(--error);
+  color: var(--error);
+}
